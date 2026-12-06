@@ -58,57 +58,7 @@
 
 ---
 
-## 5. 데이터베이스 스키마 설계 (Supabase PostgreSQL)
-
-### 5.1. `profiles` (사용자 프로필 및 재화)
-| 컬럼명 | 데이터 타입 | 제약조건 | 설명 |
-| :--- | :--- | :--- | :--- |
-| `id` | `uuid` | PK, FK (`auth.users.id`) | 사용자 고유 ID |
-| `nickname` | `text` | NOT NULL | 사용자 닉네임 |
-| `partner_type` | `text` | DEFAULT `'mochi'` | 선택 파트너 (`'mochi'`, `'pudding'`, `'master'`) |
-| `coins` | `integer` | DEFAULT `0` | 현재 보유 코인 |
-| `total_completed` | `integer` | DEFAULT `0` | 누적 완료 퀘스트 수 (등급 산정 기준) |
-| `created_at` | `timestamptz` | DEFAULT `now()` | 가입 일시 |
-
-### 5.2. `todos` (할 일 / 퀘스트 목록)
-| 컬럼명 | 데이터 타입 | 제약조건 | 설명 |
-| :--- | :--- | :--- | :--- |
-| `id` | `uuid` | PK, DEFAULT `gen_random_uuid()` | 할 일 고유 ID |
-| `user_id` | `uuid` | FK (`profiles.id`), ON DELETE CASCADE | 작성자 ID |
-| `title` | `text` | NOT NULL | 할 일 내용 |
-| `quest_type` | `text` | NOT NULL | `'WEEDING'` 또는 `'SUBJUGATION'` |
-| `reward_coins` | `integer` | NOT NULL | 완료 시 지급될 코인 |
-| `is_completed` | `boolean` | DEFAULT `false` | 완료 여부 |
-| `due_date` | `date` | NULL | 목표 마감일 |
-| `completed_at` | `timestamptz` | NULL | 완료 처리된 시각 |
-| `created_at` | `timestamptz` | DEFAULT `now()` | 생성 일시 |
-
-### 5.3. `rewards` (상점 보상 아이템 및 사용 내역)
-| 컬럼명 | 데이터 타입 | 제약조건 | 설명 |
-| :--- | :--- | :--- | :--- |
-| `id` | `uuid` | PK, DEFAULT `gen_random_uuid()` | 보상 고유 ID |
-| `user_id` | `uuid` | FK (`profiles.id`), ON DELETE CASCADE | 사용자 ID |
-| `title` | `text` | NOT NULL | 보상 이름 (예: "딸기 케이크 먹기") |
-| `cost` | `integer` | NOT NULL | 소모 코인 |
-| `category` | `text` | DEFAULT `'CUSTOM'` | `'CUSTOM'`(현실 보상) 또는 `'SNACK'`(파트너 간식) |
-| `redeemed_count`| `integer` | DEFAULT `0` | 누적 교환 횟수 |
-| `created_at` | `timestamptz` | DEFAULT `now()` | 생성 일시 |
-
----
-
-## 6. UI/UX 디자인 가이드라인
-* **컬러 팔레트:**
-  * 배경색: 따뜻한 파스텔 크림 (`#FFFDF7`)
-  * 카드 배경: 화이트 (`#FFFFFF`) + 2px 굵기의 둥근 다크 브라운/블랙 테두리 (`#2D2A26`)
-  * 포인트 컬러: 제초 민트/그린 (`#A8E6CF`), 토벌 코랄/핑크 (`#FF8B94`), 코인 옐로우 (`#FFD93D`)
-* **레이아웃 (모바일 퍼스트 단일 뷰 중심):**
-  * **상단 바:** 현재 검정 등급 뱃지, 보유 코인 잔액, 로그인/설정 버튼
-  * **히어로 영역 (파트너 스테이지):** 선택된 파트너 캐릭터 애니메이션 + 말풍선 대사 + 파트너 교체 버튼
-  * **메인 탭 영역:** `[오늘의 노동 (제초/토벌)]` | `[보수 상점]` | `[기록/도감]` 3단 하단 탭바(모바일 앱 UX)
-
----
-
-## 7. 개발 마일스톤 (Milestones)
+## 5. 개발 마일스톤 (Milestones)
 * **Phase 1 (MVP - 1~2주차):** Next.js + Tailwind 세팅, AI 캐릭터 에셋 생성(3종 × 3표정), LocalStorage 기반 제초/토벌 CRUD 및 코인 적립 루프 완성.
 * **Phase 2 (클라우드 & 상점 - 3주차):** Supabase 연동, 소셜 로그인 및 데이터 마이그레이션, 보수 상점(나만의 보상 등록/구매) 및 검정 등급 시스템 구현.
 * **Phase 3 (PWA & 고도화 - 4주차):** PWA 매니페스트 및 서비스 워커 적용(모바일 홈 화면 설치), 파트너 전용 패시브 버프 로직 적용, Vercel 정식 배포.
